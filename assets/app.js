@@ -501,10 +501,10 @@
         '<span class="vignette">' + esc(l.auteur.split(" ").slice(-1)[0].slice(0, 6)) + '</span>' +
         '<span><span class="titre">' + esc(l.titre) + '</span>' +
         '<span class="meta">' + esc(l.auteur) + ' · ' + esc(l.genre) + ' · ' + esc(l.duree) + '</span></span>' +
-        '<span class="etat">' + (l.vers ? "poème" : "domaine public") + '</span></a>';
+        '<span class="etat">' + (l.vers ? "poème" : (l.texte ? "texte intégral" : "fiche de lecture")) + '</span></a>';
     }).join("");
     vue('<h1>Livres</h1>' +
-      '<p class="chapo">' + LIVRES.length + ' textes du domaine public, lus hors connexion. Le catalogue s\'enrichit depuis l\'espace administrateur.</p>' +
+      '<p class="chapo">' + LIVRES.length + ' œuvres : textes intégraux du domaine public et fiches de lecture des œuvres au programme.</p>' +
       lignes +
       '<p class="note">Aucune œuvre n\'entre ici sans source affichant le domaine public ou une licence autorisant la diffusion.</p>' +
       '<p class="folio">34</p>');
@@ -515,7 +515,10 @@
     if (!l) { vue("<p>Livre introuvable.</p>"); return; }
     var corps = l.vers
       ? '<div class="vers">' + esc(l.texte) + '</div>'
-      : l.texte.split("\n\n").map(function (p) { return '<p>' + esc(p) + '</p>'; }).join("");
+      : (l.texte
+        ? l.texte.split("\n\n").map(function (p) { return '<p>' + esc(p) + '</p>'; }).join("")
+        : '<div class="bloc"><div class="libelle">Texte intégral</div>' +
+          '<p class="texte">Le texte de cette œuvre n\'est pas reproduit dans l\'application : elle en donne la fiche de lecture, le résumé, les personnages et les thèmes. Le livre se trouve en bibliothèque ou en librairie.</p></div>');
     vue('<div class="libelle">' + esc(l.genre) + ' · domaine public</div>' +
       '<h1>' + esc(l.titre) + '</h1>' +
       '<p class="note">' + esc(l.auteur) + ' · ' + esc(l.duree) + ' de lecture · source : ' + esc(l.source) + '</p>' +
