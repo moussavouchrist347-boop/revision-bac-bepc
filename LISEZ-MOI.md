@@ -10,7 +10,7 @@ Application web complète, sans serveur et sans dépendance. Elle s'installe sur
 - 1 130 questions corrigées, avec explication après chaque réponse, et 226 exercices corrigés.
 - Chaque exercice donne son barème et un corrigé détaillé étape par étape.
 - 50 annales PDF du BAC (séries C et D) et du BEPC, consultables dans l'application.
-- 24 œuvres : sept textes intégraux du domaine public (dont Candide, Le Horla, Quatre contes de Mérimée) et dix-sept fiches de lecture.
+- 24 œuvres : neuf textes intégraux du domaine public (dont Candide, Le Cid, Les Fleurs du mal, Le Horla, Quatre contes de Mérimée) et dix-sept fiches de lecture.
 - Deux tuteurs hors ligne : le tuteur fiches et le tuteur méthode guidée, qui déroule le corrigé étape par étape.
 - Un catalogue de manuels réellement gratuits (Sésamath, Manuels Libres, Gallica, Wikisource).
 - L'activation par clé : code appareil, lien WhatsApp, essai de 3 jours, clé de 30 ou 90 jours.
