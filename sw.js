@@ -1,9 +1,9 @@
 /* RÉVISION BAC · BEPC — service worker écrit à la main.
    Coquille précachée, annales mises en cache à la première ouverture. */
-var VERSION = "rb-2026-3";
+var VERSION = "rb-2026-4";
 var COQUILLE = [
   "./", "index.html", "assets/styles.css", "assets/app.js",
-  "content/contenu.js", "content/livres.js", "content/annales.js",
+  "content/contenu.js", "content/livres.js", "content/manuels.js", "content/annales.js",
   "manifest.webmanifest", "icons/icone-192.png", "icons/icone-512.png"
 ];
 
