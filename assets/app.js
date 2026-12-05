@@ -685,7 +685,7 @@
       '<div id="retour-chapitre"></div></form>' +
       '<h3>Clés et activations</h3>' +
       '<p class="note">Activation en cours : ' + (estActif() ? "jusqu'au " + francais(activation().fin) : "aucune") + '. Code appareil : ' + codeAppareil() + '.</p>' +
-      '<a class="action" href="outils/cles.html" target="_blank" rel="noopener">Ouvrir le générateur de clés</a>' +
+      '<p class="note">Le générateur de clés est un fichier séparé, conservé sur l\'ordinateur du propriétaire : outils/cles.html. Il ne se publie jamais avec l\'application.</p>' +
       '<ul class="sommaire">' + lignesJournal + '</ul>' +
       '<h3>Phrase de passe</h3>' +
       '<form id="forme-code"><label for="nouveau">Nouvelle phrase de passe</label><input id="nouveau" type="text">' +
