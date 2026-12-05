@@ -8,8 +8,9 @@ Application web complète, sans serveur et sans dépendance. Elle s'installe sur
 - 1 130 questions corrigées, avec explication après chaque réponse, et 226 exercices corrigés.
 - Chaque exercice donne son barème et un corrigé détaillé étape par étape.
 - 50 annales PDF du BAC (séries C et D) et du BEPC, consultables dans l'application.
-- 21 œuvres : quatre textes intégraux du domaine public (La Fontaine, Verlaine, Hugo) et dix-sept fiches de lecture, du Cid à Germinal, dont Le Pleurer-rire d'Henri Lopes.
-- Le tuteur hors ligne : il cherche dans les fiches et cite toujours sa source.
+- 22 œuvres : cinq textes intégraux du domaine public, dont Candide de Voltaire, et dix-sept fiches de lecture.
+- Deux tuteurs hors ligne : le tuteur fiches et le tuteur méthode guidée, qui déroule le corrigé étape par étape.
+- Un catalogue de manuels réellement gratuits (Sésamath, Manuels Libres, Gallica, Wikisource).
 - L'activation par clé : code appareil, lien WhatsApp, essai de 3 jours, clé de 30 ou 90 jours.
 - L'espace administrateur : ajout de chapitres, journal des activations, export du contenu.
 
