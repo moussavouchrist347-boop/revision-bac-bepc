@@ -297,6 +297,7 @@
       '<div class="rangee">' +
       '<a class="action" href="#/quiz/' + c.id + '">Faire le questionnaire</a>' +
       '<a class="action discret" href="#/exercices/' + c.id + '">Voir les exercices</a>' +
+      '<a class="action discret" href="#/examen/' + c.id + '">Mode examen</a>' +
       '<button class="action discret" id="lu">' + (estLu(c.id) ? "Lu" : "Marquer comme lu") + '</button>' +
       '</div>' +
       '<div class="filet-bas"></div>' +
@@ -740,10 +741,69 @@
     });
   }
 
+
+  /* ---------- écran : sujet en temps limité ---------- */
+  function ecranExamen(id) {
+    var x = chapitreParId(id);
+    if (!x) { vue("<p>Chapitre introuvable.</p>"); return; }
+    var c = x.chapitre;
+    var duree = Math.max(20, c.minutes * 2);
+    var secondes = duree * 60;
+    var fini = false;
+
+    var sujets = c.exercices.map(function (e, i) {
+      return '<div class="bloc"><div class="libelle">Exercice ' + (i + 1) + '</div>' +
+        '<p class="texte">' + esc(e.enonce) + '</p>' +
+        '<p class="note">Barème : ' + esc(e.bareme) + '</p>' +
+        '<div class="corrige cache" id="corrige-' + i + '">' +
+        e.etapes.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join("") +
+        '</div></div>';
+    }).join("");
+
+    vue('<div class="libelle">Mode examen</div>' +
+      '<h1>' + esc(c.titre) + '</h1>' +
+      '<p class="chapo">Tu composes sans voir la correction. Durée conseillée : ' + duree + ' minutes. Rends ta copie, puis compare avec le corrigé.</p>' +
+      '<div class="chrono" id="chrono">' + duree + ':00</div>' +
+      '<div class="rangee">' +
+      '<button class="action pleine" id="demarrer">Commencer l\'épreuve</button>' +
+      '<button class="action discret" id="rendre">Rendre la copie</button>' +
+      '</div>' +
+      sujets +
+      '<p class="note">Le barème est celui de l\'exercice. En examen réel, lis tout le sujet avant de commencer.</p>' +
+      '<p class="folio">20</p>');
+
+    var chrono = el("chrono");
+    function afficher() {
+      var m = Math.floor(secondes / 60), sec = secondes % 60;
+      chrono.textContent = m + ":" + (sec < 10 ? "0" : "") + sec;
+    }
+    function rendre() {
+      fini = true;
+      if (examenMinuteur) { clearInterval(examenMinuteur); examenMinuteur = null; }
+      Array.prototype.forEach.call(document.querySelectorAll(".corrige"), function (d) { d.classList.remove("cache"); });
+      chrono.textContent = "Corrigé affiché";
+    }
+
+    el("demarrer").addEventListener("click", function () {
+      if (examenMinuteur || fini) return;
+      afficher();
+      examenMinuteur = setInterval(function () {
+        secondes--;
+        afficher();
+        if (secondes <= 0) { rendre(); chrono.textContent = "Temps écoulé"; }
+      }, 1000);
+    });
+    el("rendre").addEventListener("click", rendre);
+  }
+
+  /* ---------- mode examen ---------- */
+  var examenMinuteur = null;
+
   /* ---------- routage ---------- */
   var LIBRES = ["activation", "apropos", "niveaux", "niveau"];
 
   function route() {
+    if (examenMinuteur) { clearInterval(examenMinuteur); examenMinuteur = null; }
     var h = (location.hash || "#/accueil").replace(/^#\/?/, "");
     var parties = h.split("?");
     var chemin = parties[0];
@@ -777,6 +837,7 @@
     else if (page === "matiere") ecranMatiere(arg);
     else if (page === "chapitre") ecranChapitre(arg);
     else if (page === "quiz") ecranQuiz(arg);
+    else if (page === "examen") ecranExamen(arg);
     else if (page === "exercices") ecranExercices(arg);
     else if (page === "tuteur") ecranTuteur(params.get("q") || "");
     else if (page === "annales") ecranAnnales();
@@ -797,7 +858,7 @@
     var d = el("bandeau-droite");
     if (d) d.textContent = texte || "";
     var retour = el("retour");
-    if (retour) retour.hidden = !(/^#\/(matiere|chapitre|quiz|exercices|livre)/.test(location.hash || ""));
+    if (retour) retour.hidden = !(/^#\/(matiere|chapitre|quiz|exercices|examen|livre)/.test(location.hash || ""));
   }
 
   /* ---------- pied d'édition ---------- */
