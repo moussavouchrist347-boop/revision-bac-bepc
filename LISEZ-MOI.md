@@ -2,6 +2,8 @@
 
 Application web complète, sans serveur et sans dépendance. Elle s'installe sur le téléphone depuis Chrome et fonctionne ensuite en mode avion.
 
+Édition 2026.4 — manuels, Candide, tuteur guidé.
+
 ## Ce qu'elle contient
 
 - 114 chapitres rédigés, de la Troisième à la Terminale A, C et D, dans toutes les matières du programme : mathématiques, physique-chimie, sciences de la vie et de la Terre, philosophie, français, histoire-géographie et anglais.
