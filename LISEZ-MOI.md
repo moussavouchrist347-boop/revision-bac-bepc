@@ -2,7 +2,7 @@
 
 Application web complète, sans serveur et sans dépendance. Elle s'installe sur le téléphone depuis Chrome et fonctionne ensuite en mode avion.
 
-Édition 2026.4 — manuels, Candide, tuteur guidé.
+Édition 2026.5 — manuels, Candide, tuteur guidé.
 
 ## Ce qu'elle contient
 
