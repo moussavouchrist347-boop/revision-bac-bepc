@@ -105,3 +105,18 @@ textarea { min-height: 90px; font-family: var(--serif); }
 .lecture p:first-of-type::first-letter { float: left; font-size: 3em; line-height: .9; padding: 2px 8px 0 0; font-style: italic; }
 .vers { white-space: pre-line; font-family: var(--serif); font-size: 17px; line-height: 1.8; }
 @media (min-width: 720px) { :root { --marge: 40px; } h1 { font-size: 38px; } .navigation a { font-size: 10px; } }
+
+/* mode examen */
+.chrono {
+  font-family: "IBM Plex Mono", "Courier New", monospace;
+  font-size: 40px;
+  letter-spacing: 0.04em;
+  color: var(--vert);
+  border-top: 2px solid var(--encre);
+  border-bottom: 1px solid var(--trait);
+  padding: 14px 0;
+  margin: 18px 0 10px;
+  text-align: center;
+}
+.corrige.cache { display: none; }
+.corrige { border-left: 2px solid var(--vert); padding-left: 14px; margin-top: 14px; }
