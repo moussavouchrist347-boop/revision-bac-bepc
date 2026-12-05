@@ -4,11 +4,11 @@ Application web complète, sans serveur et sans dépendance. Elle s'installe sur
 
 ## Ce qu'elle contient
 
-- 7 chapitres rédigés : Mathématiques Terminale D (limites, dérivation, exponentielle, logarithme, intégrales) et Mathématiques Troisième (Pythagore, Thalès).
-- 60 questions corrigées, avec explication après chaque réponse.
-- 9 exercices corrigés étape par étape, avec barème.
+- 38 chapitres rédigés : Terminale D et Troisième, en mathématiques, physique-chimie, sciences de la vie et de la Terre, philosophie, français, histoire-géographie et anglais. Chaque chapitre contient un cours, des définitions, les formules, les points clés, un questionnaire et deux exercices corrigés.
+- 370 questions corrigées, avec explication après chaque réponse, et 74 exercices corrigés.
+- Chaque exercice donne son barème et un corrigé détaillé étape par étape.
 - 50 annales PDF du BAC (séries C et D) et du BEPC, consultables dans l'application.
-- 4 textes du domaine public avec fiche de lecture : La Fontaine, Verlaine, Hugo.
+- 21 œuvres : quatre textes intégraux du domaine public (La Fontaine, Verlaine, Hugo) et dix-sept fiches de lecture, du Cid à Germinal, dont Le Pleurer-rire d'Henri Lopes.
 - Le tuteur hors ligne : il cherche dans les fiches et cite toujours sa source.
 - L'activation par clé : code appareil, lien WhatsApp, essai de 3 jours, clé de 30 ou 90 jours.
 - L'espace administrateur : ajout de chapitres, journal des activations, export du contenu.
