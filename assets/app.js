@@ -5,6 +5,7 @@
 
   var C = window.CONTENU;
   var LIVRES = window.LIVRES || [];
+  var MANUELS = window.MANUELS || [];
   var CLE = "BRAZZAVILLE-REVISION-2026"; // phrase de signature des clés d'activation
   var WA = "242061607324";
   var PRIX = 1000;
@@ -442,7 +443,31 @@
     return meilleure;
   }
 
-  function ecranTuteur(question) {
+
+  function guide(question) {
+    var res = chercher(question);
+    if (!res.length) {
+      return '<div class="bloc"><div class="libelle">Tuteur 2 · méthode</div><p class="texte">Aucun chapitre ne correspond encore. Écris les mots du cours, par exemple « dérivée », « Thalès » ou « pH ».</p></div>';
+    }
+    var chap = res[0].p.chap;
+    var ex = chap.exercices[0];
+    var etapes = ex ? ex.etapes : [];
+    var defs = chap.definitions.slice(0, 2).map(function (d) {
+      return '<p class="texte"><strong>' + esc(d.terme) + '.</strong> ' + esc(d.texte) + '</p>';
+    }).join("");
+    var liste = etapes.map(function (t, i) {
+      return '<div class="etape guide-etape' + (i === 0 ? '' : ' cache') + '"><span class="num">' + (i + 1) + '</span>' + esc(t) + '</div>';
+    }).join("");
+    return '<div class="bloc" id="bloc-guide"><div class="libelle">Tuteur 2 · méthode guidée</div>' +
+      '<div class="titre">' + esc(chap.titre) + '</div>' +
+      defs +
+      (ex ? '<p class="note">Exercice de référence : ' + esc(ex.enonce) + '</p>' + liste +
+        '<button class="action" id="etape-suivante">Étape suivante</button>' : '<p class="note">Ce chapitre n\'a pas encore d\'exercice corrigé.</p>') +
+      '<p class="note">Source : ' + esc(res[0].p.matiere.nom) + ', ' + esc(chap.titre) + '.</p>' +
+      '<a class="action discret" href="#/chapitre/' + chap.id + '">Ouvrir la fiche</a></div>';
+  }
+
+  function ecranTuteur(question, mode) {
     var reponse = "";
     if (question && question.trim()) {
       var res = chercher(question);
@@ -463,9 +488,18 @@
       '<p class="chapo">Il répond à partir des fiches et des corrigés, sans réseau, et cite toujours sa source.</p>' +
       '<form id="forme-tuteur"><input id="question" type="text" placeholder="Pourquoi la limite de (x² − 1)/(x − 1) en 1 vaut-elle 2 ?" value="' + esc(question || "") + '">' +
       '<button class="action pleine" type="submit" style="margin-top:12px">Chercher dans les fiches</button></form>' +
+      (mode === "guide" ? guide(question) : "") +
       reponse +
-      '<p class="note">Tuteur 1 · fiches. Le modèle embarqué, facultatif, s\'installe depuis les réglages sur les appareils qui ont la mémoire nécessaire.</p>' +
+      (mode === "guide"
+        ? '<p class="note">Tuteur 2 · méthode guidée, hors connexion. Il déroule la méthode du cours étape par étape ; il ne rédige pas de réponse libre.</p>'
+        : '<p class="note">Tuteur 1 · fiches. <a href="#/tuteur?q=' + encodeURIComponent(question || "") + '&amp;mode=guide">Passer à l\'aide pas à pas</a> · tuteur 2, méthode guidée.</p>') +
       '<p class="folio">24</p>');
+    var bouton = el("etape-suivante");
+    if (bouton) bouton.addEventListener("click", function () {
+      var cachees = document.querySelectorAll(".guide-etape.cache");
+      if (cachees.length) { cachees[0].classList.remove("cache"); }
+      if (cachees.length <= 1) bouton.hidden = true;
+    });
     el("forme-tuteur").addEventListener("submit", function (e) {
       e.preventDefault();
       var q = el("question").value;
@@ -507,17 +541,57 @@
     vue('<h1>Livres</h1>' +
       '<p class="chapo">' + LIVRES.length + ' œuvres : textes intégraux du domaine public et fiches de lecture des œuvres au programme.</p>' +
       lignes +
+      '<p class="rangee" style="margin-top:20px"><a class="action" href="#/manuels">Manuels scolaires</a></p>' +
       '<p class="note">Aucune œuvre n\'entre ici sans source affichant le domaine public ou une licence autorisant la diffusion.</p>' +
       '<p class="folio">34</p>');
+  }
+
+
+  /* ---------- écran : manuels scolaires ---------- */
+  function ecranManuels() {
+    var lignes = MANUELS.map(function (m) {
+      return '<div class="bloc"><div class="libelle">' + esc(m.matiere) + ' · ' + esc(m.niveau) + '</div>' +
+        '<div class="titre">' + esc(m.titre) + '</div>' +
+        '<p class="note">' + esc(m.editeur) + ' · ' + esc(m.licence) + '</p>' +
+        '<p class="texte">' + esc(m.note) + '</p>' +
+        '<a class="action discret" href="' + esc(m.url) + '" target="_blank" rel="noopener">Ouvrir la source</a></div>';
+    }).join("");
+    vue('<div class="libelle">Bibliothèque</div><h1>Manuels scolaires</h1>' +
+      '<p class="chapo">Les manuels officiels congolais ne sont pas distribués gratuitement. Cette sélection ne contient que des manuels réellement libres ou gratuits, consultables en ligne.</p>' +
+      lignes +
+      '<p class="note">Ces liens demandent une connexion. Les cours de l\'application, eux, restent lisibles hors réseau.</p>' +
+      '<a class="action discret" href="#/livres">Retour aux livres</a>' +
+      '<p class="folio">35</p>');
+  }
+
+  function pagesDe(texte) {
+    var paras = String(texte).split(/\n\s*\n/);
+    var pages = [], courante = "";
+    paras.forEach(function (p) {
+      if ((courante + p).length > 5000 && courante.length) { pages.push(courante); courante = ""; }
+      courante += (courante ? "\n\n" : "") + p;
+    });
+    if (courante.trim()) pages.push(courante);
+    return pages.length ? pages : [""];
   }
 
   function ecranLivre(id) {
     var l = LIVRES.filter(function (x) { return x.id === id; })[0];
     if (!l) { vue("<p>Livre introuvable.</p>"); return; }
+    var pages = pagesDe(l.texte || "");
+    var numero = parseInt((location.hash.split("p=")[1] || "1"), 10) || 1;
+    numero = Math.max(1, Math.min(pages.length, numero));
     var corps = l.vers
       ? '<div class="vers">' + esc(l.texte) + '</div>'
       : (l.texte
-        ? l.texte.split("\n\n").map(function (p) { return '<p>' + esc(p) + '</p>'; }).join("")
+        ? pages[numero - 1].split("\n\n").map(function (p) { return '<p>' + esc(p) + '</p>'; }).join("") +
+          (pages.length > 1
+            ? '<div class="rangee" style="margin-top:24px">' +
+              (numero > 1 ? '<a class="action discret" href="#/livre/' + l.id + '?p=' + (numero - 1) + '">Page précédente</a>' : '') +
+              '<span class="note">Page ' + numero + ' sur ' + pages.length + '</span>' +
+              (numero < pages.length ? '<a class="action" href="#/livre/' + l.id + '?p=' + (numero + 1) + '">Page suivante</a>' : '') +
+              '</div>'
+            : '')
         : '<div class="bloc"><div class="libelle">Texte intégral</div>' +
           '<p class="texte">Le texte de cette œuvre n\'est pas reproduit dans l\'application : elle en donne la fiche de lecture, le résumé, les personnages et les thèmes. Le livre se trouve en bibliothèque ou en librairie.</p></div>');
     vue('<div class="libelle">' + esc(l.genre) + ' · domaine public</div>' +
@@ -839,9 +913,10 @@
     else if (page === "quiz") ecranQuiz(arg);
     else if (page === "examen") ecranExamen(arg);
     else if (page === "exercices") ecranExercices(arg);
-    else if (page === "tuteur") ecranTuteur(params.get("q") || "");
+    else if (page === "tuteur") ecranTuteur(params.get("q") || "", params.get("mode") || "");
     else if (page === "annales") ecranAnnales();
     else if (page === "livres") ecranLivres();
+    else if (page === "manuels") ecranManuels();
     else if (page === "livre") ecranLivre(arg);
     else if (page === "progression") ecranProgression();
     else if (page === "reglages") ecranReglages();
