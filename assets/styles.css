@@ -1,0 +1,107 @@
+/* RÉVISION BAC · BEPC — feuille de style unique.
+   Direction : le manuel imprimé. Un seul accent, filets de 1 px, aucun rayon,
+   aucune ombre, aucun dégradé. */
+
+:root {
+  --papier: #F7F3EA; --encre: #14110F; --gris: #6E6A63; --filet: #DCD6C8;
+  --vert: #1E4234; --rouge: #8C2F26;
+  --serif: "Source Serif 4", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --sans: Inter, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --marge: 24px; --hauteur-nav: 52px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--papier); color: var(--encre); font-family: var(--sans); font-size: 16px; line-height: 1.5; font-variant-numeric: tabular-nums; padding-bottom: 40px; }
+a { color: var(--vert); text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.bandeau { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 10px; background: var(--papier); padding: 12px var(--marge) 10px; border-bottom: 1px solid var(--filet); }
+.marque { display: flex; align-items: center; gap: 8px; color: var(--encre); }
+.bouton-retour { display: flex; align-items: center; padding: 6px 10px 6px 0; }
+.monogramme { width: 26px; height: 26px; border: 1px solid var(--encre); display: inline-flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 15px; line-height: 1; }
+.mot-marque { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
+.bandeau-droite { margin-left: auto; font-size: 10px; letter-spacing: .1em; color: var(--gris); text-transform: uppercase; }
+.chevron { display: inline-block; width: 8px; height: 8px; border-left: 1px solid var(--encre); border-bottom: 1px solid var(--encre); transform: rotate(45deg); }
+main { display: block; padding: 0 var(--marge) 24px; max-width: 720px; margin: 0 auto; }
+main:focus { outline: none; }
+h1 { font-family: var(--serif); font-weight: 400; font-size: 32px; line-height: 1.04; letter-spacing: -.01em; margin: 22px 0 6px; }
+h2 { font-family: var(--serif); font-weight: 400; font-size: 20px; line-height: 1.2; margin: 28px 0 10px; }
+h3 { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--gris); margin: 22px 0 8px; }
+p { margin: 0 0 12px; }
+.chapo { font-size: 15px; line-height: 1.55; color: var(--gris); margin-bottom: 18px; }
+.texte { font-family: var(--serif); font-size: 16px; line-height: 1.65; }
+.texte p { text-indent: 1.2em; }
+.texte p:first-of-type { text-indent: 0; }
+.note { font-size: 11px; line-height: 1.45; color: var(--gris); }
+.libelle { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--gris); }
+.couverture { position: relative; padding: 26px 0 10px 18px; }
+.couverture::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 7px; background: linear-gradient(to bottom, #009543 0 33.33%, #FBDE4A 33.33% 66.66%, #DC241F 66.66% 100%); }
+.couverture .editeur { font-size: 9px; letter-spacing: .18em; text-transform: uppercase; color: var(--gris); }
+.couverture .titre { font-family: var(--serif); font-size: 38px; line-height: 1; margin: 26px 0 0; }
+.couverture .titre span { display: block; }
+.couverture .titre .deux { font-size: 30px; }
+.double-filet { border-top: 1px solid var(--encre); border-bottom: 1px solid var(--encre); height: 5px; margin: 12px 0 0; max-width: 240px; }
+.couverture .niveaux { margin-top: 12px; font-size: 9px; letter-spacing: .18em; text-transform: uppercase; color: var(--gris); }
+.gravure { display: block; width: 100%; max-width: 300px; margin: 24px auto 16px; }
+.couverture .signature { font-size: 8px; letter-spacing: .18em; text-transform: uppercase; color: var(--gris); margin-top: 8px; }
+.couverture .entrer { text-align: center; font-size: 8px; letter-spacing: .18em; text-transform: uppercase; color: var(--gris); margin-top: 30px; }
+.sommaire { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--filet); }
+.sommaire li { border-bottom: 1px solid var(--filet); }
+.sommaire a, .sommaire .ligne { display: flex; align-items: baseline; gap: 8px; padding: 14px 0; color: var(--encre); min-height: 52px; }
+.sommaire .numero { font-family: var(--serif); font-size: 13px; color: var(--gris); min-width: 20px; }
+.sommaire .intitule { font-family: var(--serif); font-size: 17px; }
+.sommaire .conduite { flex: 1; border-bottom: 1px dotted var(--filet); transform: translateY(-3px); min-width: 12px; }
+.sommaire .valeur { font-size: 11px; color: var(--gris); letter-spacing: .06em; text-transform: uppercase; }
+.sommaire .valeur.serif { font-family: var(--serif); font-size: 14px; letter-spacing: 0; text-transform: none; }
+.sommaire .cours { border-left: 2px solid var(--vert); }
+.bloc { border: 1px solid var(--filet); padding: 14px 16px; margin: 18px 0; }
+.bloc .libelle { margin-bottom: 6px; }
+.bloc .titre { font-family: var(--serif); font-size: 20px; margin-bottom: 4px; }
+.jauge { height: 2px; background: var(--filet); margin: 10px 0 6px; position: relative; }
+.jauge span { position: absolute; left: 0; top: 0; bottom: 0; background: var(--vert); }
+.jauge-ligne { display: flex; justify-content: space-between; align-items: baseline; font-size: 11px; color: var(--gris); }
+.definition { border-left: 2px solid var(--vert); padding-left: 12px; margin: 18px 0; }
+.definition .libelle { margin-bottom: 4px; }
+.definition p { font-family: var(--serif); font-style: italic; font-size: 15px; line-height: 1.55; margin: 0; }
+.formule { font-family: var(--serif); font-style: italic; font-size: 19px; text-align: center; margin: 18px 0; position: relative; }
+.formule .num { float: right; font-style: normal; font-size: 12px; color: var(--gris); }
+.points { border-top: 1px solid var(--filet); margin: 18px 0; padding: 0; list-style: none; }
+.points li { border-bottom: 1px solid var(--filet); padding: 9px 0; font-size: 14px; }
+.action { display: inline-block; border: 1px solid var(--vert); color: var(--vert); padding: 13px 18px; font-size: 13px; letter-spacing: .04em; margin: 6px 0; }
+.action.pleine { display: block; text-align: center; }
+.action.discret { border: 0; padding: 10px 0; text-decoration: underline; text-underline-offset: 3px; }
+.rangee { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.filet-bas { border-bottom: 1px solid var(--filet); padding-bottom: 14px; margin-bottom: 14px; }
+.question { margin: 22px 0; }
+.question .enonce { font-family: var(--serif); font-size: 17px; line-height: 1.45; margin-bottom: 12px; }
+.choix { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--filet); }
+.choix li { border-bottom: 1px solid var(--filet); }
+.choix button { display: flex; gap: 10px; width: 100%; text-align: left; padding: 12px 0; font-size: 15px; }
+.choix .lettre { font-family: var(--serif); color: var(--gris); min-width: 18px; }
+.choix .juste { color: var(--vert); }
+.choix .faux { color: var(--rouge); }
+.explication { font-size: 13px; color: var(--gris); border-left: 2px solid var(--filet); padding-left: 10px; margin: 10px 0 0; }
+.etape { border-top: 1px solid var(--filet); padding: 12px 0; }
+.etape .num { font-family: var(--serif); color: var(--gris); margin-right: 6px; }
+.coupe { display: flex; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--filet); color: var(--encre); align-items: flex-start; }
+.coupe .vignette { width: 48px; height: 68px; border: 1px solid var(--filet); flex: none; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 15px; color: var(--gris); background: #FFFDF7; text-align: center; padding: 4px; }
+.coupe .titre { font-family: var(--serif); font-size: 17px; }
+.coupe .meta { font-size: 11px; color: var(--gris); }
+.coupe .etat { margin-left: auto; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--gris); white-space: nowrap; }
+label { display: block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--gris); margin: 14px 0 4px; }
+input, select, textarea { width: 100%; border: 1px solid var(--filet); background: #FFFDF7; color: var(--encre); padding: 11px 12px; font-family: var(--sans); font-size: 15px; border-radius: 2px; }
+input:focus, select:focus, textarea:focus { outline: 1px solid var(--vert); }
+textarea { min-height: 90px; font-family: var(--serif); }
+.alerte { border-left: 2px solid var(--rouge); padding-left: 10px; color: var(--rouge); font-size: 13px; margin: 12px 0; }
+.succes { border-left: 2px solid var(--vert); padding-left: 10px; color: var(--vert); font-size: 13px; margin: 12px 0; }
+.navigation { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; justify-content: space-around; background: var(--papier); border-top: 1px solid var(--filet); padding: 0 4px env(safe-area-inset-bottom, 0px); height: calc(var(--hauteur-nav) + env(safe-area-inset-bottom, 0px)); }
+.navigation a { flex: 1; display: flex; align-items: center; justify-content: center; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--gris); border-bottom: 1px solid transparent; }
+.navigation a.actif { color: var(--encre); border-bottom-color: var(--vert); }
+.pied-edition { max-width: 720px; margin: 0 auto; padding: 4px var(--marge) 96px; font-size: 9px; color: var(--gris); display: flex; gap: 10px; flex-wrap: wrap; }
+.folio { text-align: center; font-family: var(--serif); font-size: 13px; color: var(--gris); margin: 26px 0 0; }
+.bandeau-maj { position: fixed; left: 12px; right: 12px; bottom: 70px; background: var(--encre); color: var(--papier); padding: 10px 14px; display: flex; gap: 12px; align-items: center; font-size: 12px; z-index: 40; }
+.bandeau-maj button { margin-left: auto; text-decoration: underline; color: var(--papier); }
+.lecture { font-family: var(--serif); font-size: 17px; line-height: 1.75; }
+.lecture p { margin: 0 0 1.1em; }
+.lecture p:first-of-type::first-letter { float: left; font-size: 3em; line-height: .9; padding: 2px 8px 0 0; font-style: italic; }
+.vers { white-space: pre-line; font-family: var(--serif); font-size: 17px; line-height: 1.8; }
+@media (min-width: 720px) { :root { --marge: 40px; } h1 { font-size: 38px; } .navigation a { font-size: 10px; } }
